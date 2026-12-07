@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
 <title>Orçamento - Almeids Games</title>
 <style>
   :root { --azul: #133b7c; --amarelo: #f5d142; }
@@ -148,17 +149,13 @@
   <button class="btn btn-pdf" onclick="window.print()">Salvar PDF / Imprimir</button>
 </div>
 
-<input type="file" id="up-logo" accept="image/*" style="display:none" onchange="lerImg(event,'logo-img','logo-ph')">
-<input type="file" id="up-qr" accept="image/*" style="display:none" onchange="lerImg(event,'qr-img','qr-ph')">
-
 <datalist id="lista-clientes"></datalist>
 <datalist id="lista-produtos"></datalist>
 
 <div class="folha">
   <div class="header">
-    <div class="logo-box" onclick="document.getElementById('up-logo').click()">
-      <img id="logo-img">
-      <div id="logo-ph" class="logo-placeholder">Almeids<small>GAMES</small></div>
+    <div class="logo-box">
+      <img id="logo-img" src="images/Logo-Almeids.png" alt="Logo Almeids Games" style="display:block;">
     </div>
     <div class="empresa-info">
       <div>Almeids Games - CNPJ: 29.008.358/0001-42</div>
@@ -209,8 +206,7 @@
     </div>
     <div class="qr-box">
       <div>PIX QR CODE</div>
-      <div id="qr-ph" class="qr-placeholder" onclick="document.getElementById('up-qr').click()">Clique para inserir QR Code</div>
-      <img id="qr-img" onclick="document.getElementById('up-qr').click()">
+      <img id="qr-img" src="images/Qr-Code-bradesco.png" alt="QR Code Pix" style="display:block;">
     </div>
   </div>
 </div>
@@ -547,9 +543,6 @@ atualizarListaSalvos();
 hoje();
 render();
 
-// =====================================================================
-// CONTROLE DE SENHA (Altere "1234" para a sua senha pessoal)
-// =====================================================================
 const SENHA_SISTEMA = "25200580";
 
 function verificarSenha() {
