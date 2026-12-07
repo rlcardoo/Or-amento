@@ -107,8 +107,12 @@
   }
 
   @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
     body { background: #fff; padding: 0; }
-    .controles, .no-print { display: none !important; }
+    .controles, .no-print, #tela-senha { display: none !important; }
     .folha { box-shadow: none; padding: 10px; max-width: 100%; }
     input, textarea { border: none !important; }
     input::-webkit-calendar-picker-indicator { display: none !important; }
