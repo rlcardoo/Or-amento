@@ -118,6 +118,17 @@
 </head>
 <body>
 
+<!-- Tela de Bloqueio por Senha -->
+<div id="tela-senha" style="position:fixed;inset:0;background:#133b7c;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;padding:28px;border-radius:10px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+    <div style="font-size:22px;font-weight:900;color:#133b7c;margin-bottom:4px;">Almeids GAMES</div>
+    <div style="font-size:13px;color:#64748b;margin-bottom:18px;">Acesso restrito — Digite sua senha</div>
+    <input type="password" id="input-senha" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter') verificarSenha()" style="width:100%;padding:12px;border:2px solid #cbd5e1;border-radius:6px;font-size:16px;text-align:center;margin-bottom:12px;">
+    <button onclick="verificarSenha()" style="width:100%;padding:12px;background:#133b7c;color:#f5d142;border:none;border-radius:6px;font-weight:bold;font-size:15px;cursor:pointer;">Entrar</button>
+    <div id="erro-senha" style="color:#dc2626;font-size:13px;margin-top:10px;display:none;font-weight:bold;">Senha incorreta!</div>
+  </div>
+</div>
+
 <div class="controles">
   <div style="display:flex;gap:6px;flex-wrap:wrap">
     <button class="btn btn-add" onclick="addItem()">+ Item</button>
@@ -531,6 +542,28 @@ carregarImagensSalvas();
 atualizarListaSalvos();
 hoje();
 render();
+
+// =====================================================================
+// CONTROLE DE SENHA (Altere "1234" para a sua senha pessoal)
+// =====================================================================
+const SENHA_SISTEMA = "25200580";
+
+function verificarSenha() {
+  const digitada = document.getElementById('input-senha').value;
+  if (digitada === SENHA_SISTEMA) {
+    localStorage.setItem('almeids_logado', 'sim');
+    document.getElementById('tela-senha').style.display = 'none';
+  } else {
+    document.getElementById('erro-senha').style.display = 'block';
+    document.getElementById('input-senha').value = '';
+  }
+}
+
+if (localStorage.getItem('almeids_logado') === 'sim') {
+  document.getElementById('tela-senha').style.display = 'none';
+}
+
+
 </script>
 </body>
 </html>
