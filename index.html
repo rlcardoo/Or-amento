@@ -146,7 +146,10 @@
     </select>
     <button class="btn-rem" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
   </div>
-  <button class="btn btn-pdf" onclick="window.print()">Salvar PDF / Imprimir</button>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button class="btn" style="background:#7c3aed;color:#fff" onclick="baixarImagem()">Salvar Imagem</button>
+    <button class="btn btn-pdf" onclick="window.print()">Salvar PDF / Imprimir</button>
+  </div>
 </div>
 
 <datalist id="lista-clientes"></datalist>
@@ -508,7 +511,6 @@ function excluirOrcamento() {
   atualizarListaSalvos();
 }
 
-
 const SENHA_SISTEMA = "25200580";
 
 function verificarSenha() {
@@ -534,6 +536,57 @@ carregarCadastros();
 atualizarListaSalvos();
 hoje();
 render();
+</script>
+
+<script src="https://cloudflare.com"></script>
+<script>
+async function baixarImagem() {
+  const folha = document.querySelector('.folha');
+  const num = document.getElementById('num').value || '000';
+  const cliente = (document.getElementById('cliente').value || 'Cliente').trim();
+
+  // Oculta os botões X de remover item antes de gerar a imagem
+  document.querySelectorAll('.no-print').forEach(el => el.style.display = 'none');
+
+  // Força largura de folha A4 temporariamente (garante layout perfeito mesmo no celular em pé)
+  const estiloOriginal = folha.getAttribute('style') || '';
+  folha.style.width = '820px';
+  folha.style.maxWidth = '820px';
+
+  // Substitui inputs e textarea por textos fixos temporários para evitar cortes no print
+  const substitutos = [];
+  folha.querySelectorAll('input, textarea').forEach(campo => {
+    const span = document.createElement('div');
+    span.innerText = campo.value;
+    span.style.cssText = window.getComputedStyle(campo).cssText;
+    span.style.border = 'none';
+    span.style.whiteSpace = campo.tagName === 'TEXTAREA' ? 'pre-wrap' : 'nowrap';
+    campo.style.display = 'none';
+    campo.parentNode.insertBefore(span, campo);
+    substitutos.push({ campo, span });
+  });
+
+  try {
+    const canvas = await html2canvas(folha, {
+      scale: 2, // Alta resolução para não ficar borrado no WhatsApp
+      useCORS: true,
+      backgroundColor: '#ffffff'
+    });
+
+    const link = document.createElement('a');
+    link.download = `Orcamento_${num}_${cliente}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  } finally {
+    // Restaura a tela normal de edição
+    substitutos.forEach(({ campo, span }) => {
+      span.remove();
+      campo.style.display = '';
+    });
+    folha.setAttribute('style', estiloOriginal);
+    document.querySelectorAll('.no-print').forEach(el => el.style.display = '');
+  }
+}
 </script>
 </body>
 </html>
