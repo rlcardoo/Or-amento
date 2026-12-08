@@ -549,7 +549,7 @@ function gerarPDF() {
   const tituloOriginal = document.title;
 
   // Define o nome que o navegador vai sugerir ao salvar o PDF
-  document.title = `Orcamento_${num}_${cliente}`;
+  document.title = `${num}_${cliente}`;
   window.print();
 
   // Restaura o título normal da aba logo depois
