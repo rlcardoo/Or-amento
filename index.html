@@ -175,7 +175,7 @@
       <button class="btn-rem" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
     </div>
 
-    <button class="btn btn-pdf" onclick="window.print()">Salvar PDF / Imprimir</button>
+    <button class="btn btn-pdf" onclick="gerarPDF()">Salvar PDF / Imprimir</button>
   </div>
   
   <table>
@@ -542,6 +542,22 @@ carregarCadastros();
 atualizarListaSalvos();
 hoje();
 render();
+
+function gerarPDF() {
+  const num = document.getElementById('num').value || '000';
+  const cliente = (document.getElementById('cliente').value || 'Cliente').trim();
+  const tituloOriginal = document.title;
+
+  // Define o nome que o navegador vai sugerir ao salvar o PDF
+  document.title = `Orcamento_${num}_${cliente}`;
+  window.print();
+
+  // Restaura o título normal da aba logo depois
+  setTimeout(() => {
+    document.title = tituloOriginal;
+  }, 1000);
+}
+
 </script>
 </body>
 </html>
