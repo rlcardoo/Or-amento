@@ -157,27 +157,22 @@
     <label>Data: <input type="text" id="data" class="data-input"></label>
   </div>
   
-    <div style="display:flex;gap:5px;align-items:center">
-    <select id="lista-salvos" style="padding:8px;border-radius:6px;border:1px solid #cbd5e1;max-width:260px;font-size:12px" onchange="carregarOrcamento(this.value)">
-      <option value="">-- Orçamentos Salvos --</option>
-    </select>
-    <button class="btn-rem" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
-	<br>
-	<button class="btn btn-pdf" onclick="window.print()">Salvar PDF / Imprimir</button>
-  </div>
-  
   <div class="controles">
-  
-  
-  <div style="display:flex;gap:6px;flex-wrap:wrap">
-	<button class="btn btn-add" onclick="addItem()">+ Item</button>
-    <button class="btn btn-novo" onclick="novo()">Novo</button>
-    <button class="btn" style="background:#0284c7;color:#fff" onclick="salvarOrcamento()">Salvar</button>
-	
-  </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn btn-add" onclick="addItem()">+ Item</button>
+      <button class="btn btn-novo" onclick="novo()">Novo</button>
+      <button class="btn" style="background:#0284c7;color:#fff" onclick="salvarOrcamento()">Salvar</button>
+    </div>
 
-  
-</div>
+    <div style="display:flex;gap:5px;align-items:center">
+      <select id="lista-salvos" style="padding:8px;border-radius:6px;border:1px solid #cbd5e1;max-width:240px;font-size:12px" onchange="carregarOrcamento(this.value)">
+        <option value="">-- Orçamentos Salvos --</option>
+      </select>
+      <button class="btn-rem" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
+    </div>
+
+    <button class="btn btn-pdf" onclick="window.print()">Salvar PDF / Imprimir</button>
+  </div>
   
   <table>
     <thead>
