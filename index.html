@@ -9,7 +9,7 @@
   :root { --azul: #133b7c; --amarelo: #f5d142; }
   * { box-sizing: border-box; font-family: Arial, sans-serif; }
   body { background: #e2e8f0; margin: 0; padding: 20px; color: #111; }
-  .controles { max-width: 820px; margin: 0 auto 15px; background: #fff; padding: 12px 15px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  .controles { width: 100%; margin: 0 0 15px 0; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 12px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
   .btn { border: none; padding: 10px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; }
   .btn-add { background: #16a34a; color: #fff; }
   .btn-pdf { background: var(--azul); color: var(--amarelo); }
@@ -134,24 +134,6 @@
   </div>
 </div>
 
-<div class="controles">
-  <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <button class="btn btn-add" onclick="addItem()">+ Item</button>
-    <button class="btn btn-novo" onclick="novo()">Novo</button>
-    <button class="btn" style="background:#0284c7;color:#fff" onclick="salvarOrcamento()">Salvar</button>
-  </div>
-  <div style="display:flex;gap:5px;align-items:center">
-    <select id="lista-salvos" style="padding:8px;border-radius:6px;border:1px solid #cbd5e1;max-width:260px;font-size:12px" onchange="carregarOrcamento(this.value)">
-      <option value="">-- Orçamentos Salvos --</option>
-    </select>
-    <button class="btn-rem" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
-  </div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <button class="btn" style="background:#7c3aed;color:#fff" onclick="baixarImagem()">Salvar Imagem</button>
-    <button class="btn btn-pdf" onclick="window.print()">Salvar PDF / Imprimir</button>
-  </div>
-</div>
-
 <datalist id="lista-clientes"></datalist>
 <datalist id="lista-produtos"></datalist>
 
@@ -174,6 +156,22 @@
     <label>Cliente: <input type="text" id="cliente" list="lista-clientes" class="cliente-nome" placeholder="Selecione ou digite..."></label>
     <label>Data: <input type="text" id="data" class="data-input"></label>
   </div>
+  
+  <div class="controles">
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button class="btn btn-add" onclick="addItem()">+ Item</button>
+    <button class="btn btn-novo" onclick="novo()">Novo</button>
+    <button class="btn" style="background:#0284c7;color:#fff" onclick="salvarOrcamento()">Salvar</button>
+  </div>
+  <div style="display:flex;gap:5px;align-items:center">
+    <select id="lista-salvos" style="padding:8px;border-radius:6px;border:1px solid #cbd5e1;max-width:260px;font-size:12px" onchange="carregarOrcamento(this.value)">
+      <option value="">-- Orçamentos Salvos --</option>
+    </select>
+    <button class="btn-rem" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
+  </div>
+  <button class="btn btn-pdf" onclick="window.print()">Salvar PDF / Imprimir</button>
+</div>
+  
   <table>
     <thead>
       <tr>
@@ -536,57 +534,6 @@ carregarCadastros();
 atualizarListaSalvos();
 hoje();
 render();
-</script>
-
-<script src="https://cloudflare.com"></script>
-<script>
-async function baixarImagem() {
-  const folha = document.querySelector('.folha');
-  const num = document.getElementById('num').value || '000';
-  const cliente = (document.getElementById('cliente').value || 'Cliente').trim();
-
-  // Oculta os botões X de remover item antes de gerar a imagem
-  document.querySelectorAll('.no-print').forEach(el => el.style.display = 'none');
-
-  // Força largura de folha A4 temporariamente (garante layout perfeito mesmo no celular em pé)
-  const estiloOriginal = folha.getAttribute('style') || '';
-  folha.style.width = '820px';
-  folha.style.maxWidth = '820px';
-
-  // Substitui inputs e textarea por textos fixos temporários para evitar cortes no print
-  const substitutos = [];
-  folha.querySelectorAll('input, textarea').forEach(campo => {
-    const span = document.createElement('div');
-    span.innerText = campo.value;
-    span.style.cssText = window.getComputedStyle(campo).cssText;
-    span.style.border = 'none';
-    span.style.whiteSpace = campo.tagName === 'TEXTAREA' ? 'pre-wrap' : 'nowrap';
-    campo.style.display = 'none';
-    campo.parentNode.insertBefore(span, campo);
-    substitutos.push({ campo, span });
-  });
-
-  try {
-    const canvas = await html2canvas(folha, {
-      scale: 2, // Alta resolução para não ficar borrado no WhatsApp
-      useCORS: true,
-      backgroundColor: '#ffffff'
-    });
-
-    const link = document.createElement('a');
-    link.download = `Orcamento_${num}_${cliente}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-  } finally {
-    // Restaura a tela normal de edição
-    substitutos.forEach(({ campo, span }) => {
-      span.remove();
-      campo.style.display = '';
-    });
-    folha.setAttribute('style', estiloOriginal);
-    document.querySelectorAll('.no-print').forEach(el => el.style.display = '');
-  }
-}
 </script>
 </body>
 </html>
